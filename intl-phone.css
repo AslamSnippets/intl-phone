@@ -1,0 +1,131 @@
+/* IntlPhone - lightweight international phone input */
+.ip-wrap {
+  --ip-border: #c8cdd6;
+  --ip-radius: 8px;
+  --ip-flag-radius: 2px;
+  --ip-bg: #fff;
+  --ip-text: #1b2330;
+  --ip-muted: #6b7484;
+  --ip-accent: #2563eb;
+  --ip-hover: #f1f4f9;
+  --ip-shadow: 0 8px 24px rgba(15, 23, 42, .14);
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--ip-border);
+  border-radius: var(--ip-radius);
+  background: var(--ip-bg);
+  color: var(--ip-text);
+  font: inherit;
+  line-height: 1.2;
+}
+.ip-wrap:focus-within {
+  border-color: var(--ip-accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .18);
+}
+
+/* Dial code button */
+.ip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px 0 12px;
+  border: 0;
+  border-right: 1px solid var(--ip-border);
+  border-radius: var(--ip-radius) 0 0 var(--ip-radius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ip-btn:hover { background: var(--ip-hover); }
+.ip-btn:focus-visible { outline: 2px solid var(--ip-accent); outline-offset: -2px; }
+.ip-dial { font-variant-numeric: tabular-nums; }
+.ip-arrow {
+  width: 0;
+  height: 0;
+  border: 4px solid transparent;
+  border-top-color: var(--ip-muted);
+  border-bottom-width: 0;
+  transition: transform .15s;
+}
+.ip-open .ip-arrow { transform: rotate(180deg); }
+.ip-wrap:not([data-country]) .ip-flag { visibility: hidden; }
+
+.ip-flag {
+  width: 20px;
+  height: 15px;
+  object-fit: cover;
+  border-radius: var(--ip-flag-radius);
+  flex: none;
+  background: #e6e9ef;
+}
+
+/* Phone input */
+.ip-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 0 var(--ip-radius) var(--ip-radius) 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  outline: none;
+}
+
+/* Dropdown */
+.ip-panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 1000;
+  width: max(100%, 300px);
+  max-width: calc(100vw - 24px);
+  overflow: hidden;
+  border: 1px solid var(--ip-border);
+  border-radius: var(--ip-radius);
+  background: var(--ip-bg);
+  box-shadow: var(--ip-shadow);
+  text-align: left;
+}
+.ip-panel[hidden] { display: none; }
+
+.ip-search-wrap { padding: 8px; border-bottom: 1px solid var(--ip-border); }
+.ip-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid var(--ip-border);
+  border-radius: 6px;
+  background: var(--ip-bg);
+  color: inherit;
+  font: inherit;
+  outline: none;
+}
+.ip-search:focus { border-color: var(--ip-accent); }
+
+.ip-list {
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  max-height: 260px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ip-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.ip-item.ip-active,
+.ip-item:hover { background: var(--ip-hover); }
+.ip-item.ip-selected { color: var(--ip-accent); font-weight: 600; }
+.ip-name { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ip-code { color: var(--ip-muted); font-variant-numeric: tabular-nums; }
+.ip-item.ip-selected .ip-code { color: inherit; }
+.ip-empty { padding: 12px 8px; color: var(--ip-muted); text-align: center; }
