@@ -12,21 +12,21 @@ A small international phone input. It shows a dial code dropdown with a flag, th
 ## Use from a CDN
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/aaslamdemo/intl-phone@main/intl-phone.css">
-<script src="https://cdn.jsdelivr.net/gh/aaslamdemo/intl-phone@main/intl-phone.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/AslamSnippets/intl-phone@main/intl-phone.css">
+<script src="https://cdn.jsdelivr.net/gh/AslamSnippets/intl-phone@main/intl-phone.js"></script>
 ```
 
 `@main` follows the newest commit. For stable use, pin a tag or a commit, for example `@v1.0.0` or `@a1807fb`.
 
-The flag sprite is on the CDN too. Its URL is `https://cdn.jsdelivr.net/gh/aaslamdemo/intl-phone@main/flags.svg`. To remove the CDN, host this file yourself and set the `sprite` option.
+The flag sprite is on the CDN too. Its URL is `https://cdn.jsdelivr.net/gh/AslamSnippets/intl-phone@main/flags.svg`. To remove the CDN, host this file yourself and set the `sprite` option.
 
 ## Basic example
 
 ```html
 <input id="phone" name="phone">
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/aaslamdemo/intl-phone@main/intl-phone.css">
-<script src="https://cdn.jsdelivr.net/gh/aaslamdemo/intl-phone@main/intl-phone.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/AslamSnippets/intl-phone@main/intl-phone.css">
+<script src="https://cdn.jsdelivr.net/gh/AslamSnippets/intl-phone@main/intl-phone.js"></script>
 <script>
   var phone = IntlPhone.create('#phone', {
     preferred: ['US', 'GB', 'CA', 'AU'],
@@ -76,7 +76,7 @@ Download `flags.svg`. Put it next to your page and set `sprite` to its path. All
 </script>
 ```
 
-An absolute URL also works, for example `sprite: 'https://cdn.jsdelivr.net/gh/aaslamdemo/intl-phone@main/flags.svg'`.
+An absolute URL also works, for example `sprite: 'https://cdn.jsdelivr.net/gh/AslamSnippets/intl-phone@main/flags.svg'`.
 
 To set the flag radius in CSS, use the variable `--ip-flag-radius` on `.ip-wrap`:
 
