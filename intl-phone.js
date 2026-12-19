@@ -17,3 +17,73 @@
   });
   var BY_ISO = {};
   COUNTRIES.forEach(function (c) { BY_ISO[c.iso] = c; });
+
+  var GEO_CACHE_KEY = 'intlphone.geo.v1';
+  var GEO_TTL = 24 * 60 * 60 * 1000;
+  var uid = 0;
+
+  function readGeoCache() {
+    try {
+      var v = JSON.parse(localStorage.getItem(GEO_CACHE_KEY) || 'null');
+      if (v && v.iso && Date.now() - v.t < GEO_TTL) return v.iso;
+    } catch (e) { /* storage blocked */ }
+    return null;
+  }
+
+  function writeGeoCache(iso) {
+    try {
+      localStorage.setItem(GEO_CACHE_KEY, JSON.stringify({ iso: iso, t: Date.now() }));
+    } catch (e) { /* storage blocked */ }
+  }
+
+  function fetchJson(url, ms) {
+    return new Promise(function (resolve, reject) {
+      var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timer = setTimeout(function () {
+        if (ctrl) ctrl.abort();
+        reject(new Error('timeout'));
+      }, ms || 4000);
+      fetch(url, ctrl ? { signal: ctrl.signal } : {})
+        .then(function (r) {
+          if (!r.ok) throw new Error('http ' + r.status);
+          return r.json();
+        })
+        .then(function (d) { clearTimeout(timer); resolve(d); })
+        .catch(function (e) { clearTimeout(timer); reject(e); });
+    });
+  }
+
+  // Detect country ISO code from the visitor IP. Free, key-less endpoints.
+  // Pass { force: true } to skip the 24h cache.
+  function detectCountry(opts) {
+    opts = opts || {};
+    var timeout = opts.timeout || 4000;
+    var cached = readGeoCache();
+    if (!opts.force && cached && BY_ISO[cached]) return Promise.resolve(cached);
+
+    var lookups = [
+      'https://ipwho.is/?fields=country_code',
+      'https://api.country.is/'
+    ];
+    var pick = [
+      function (d) { return d && d.country_code; },
+      function (d) { return d && d.country; }
+    ];
+
+    function tryNext(i) {
+      if (i >= lookups.length) return Promise.reject(new Error('geo lookup failed'));
+      return fetchJson(lookups[i], timeout).then(pick[i]).then(function (iso) {
+        iso = String(iso || '').toUpperCase();
+        if (!BY_ISO[iso]) throw new Error('unknown country');
+        writeGeoCache(iso);
+        return iso;
+      }).catch(function () { return tryNext(i + 1); });
+    }
+    return tryNext(0);
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch];
+    });
+  }
