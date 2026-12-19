@@ -99,10 +99,18 @@
       preferred: [],          // ISO codes shown at the top of the list
       maxDigits: 15,          // E.164 national number limit
       flagRadius: null,       // flag corner radius, e.g. 2, '4px', '50%'
+      sprite: null,           // local sprite SVG, e.g. 'flags.svg' (no CDN)
       flagUrl: function (iso) { return 'https://flagcdn.com/w40/' + iso.toLowerCase() + '.png'; },
       flagSrcset: function (iso) { return 'https://flagcdn.com/w80/' + iso.toLowerCase() + '.png 2x'; },
       onChange: null          // function (value, api)
     }, options || {});
+
+    // One local SVG file holds all flags. Each flag has a named view: flags.svg#us.
+    if (opts.sprite) {
+      var spriteUrl = String(opts.sprite);
+      opts.flagUrl = function (iso) { return spriteUrl + '#' + iso.toLowerCase(); };
+      opts.flagSrcset = null;  // SVG scales, so no 2x image is needed
+    }
 
     var id = 'ip' + (++uid);
     var country = null;       // selected country object
@@ -171,7 +179,8 @@
       wrap.setAttribute('data-country', c.iso);
       btnDial.textContent = '+' + c.dial;
       btnFlag.src = opts.flagUrl(c.iso);
-      if ('srcset' in btnFlag) btnFlag.srcset = opts.flagSrcset(c.iso);
+      if (opts.flagSrcset && 'srcset' in btnFlag) btnFlag.srcset = opts.flagSrcset(c.iso);
+      else btnFlag.removeAttribute('srcset');
       btn.setAttribute('aria-label', c.name + ', +' + c.dial + '. Change country');
       btn.title = c.name + ' (+' + c.dial + ')';
       if (!silent) emit();
@@ -259,7 +268,7 @@
         html += '<li class="ip-item' + (sel ? ' ip-selected' : '') + '" role="option" aria-selected="' +
           (sel ? 'true' : 'false') + '" id="' + id + '-opt-' + i + '" data-i="' + i + '">' +
           '<img class="ip-flag" alt="" loading="lazy" width="20" height="15" src="' + esc(opts.flagUrl(c.iso)) +
-          '" srcset="' + esc(opts.flagSrcset(c.iso)) + '">' +
+          (opts.flagSrcset ? '" srcset="' + esc(opts.flagSrcset(c.iso)) : '') + '">' +
           '<span class="ip-name">' + esc(c.name) + '</span>' +
           '<span class="ip-code">+' + c.dial + '</span></li>';
       }

@@ -64,6 +64,7 @@
   <script>
     var phone = IntlPhone.create('#phone', {
       geo: true,
+      sprite: 'flags.svg',
       preferred: ['US', 'GB', 'CA', 'AU'],
       onChange: function (value) {
         document.getElementById('out-country').textContent = value.country || '-';
