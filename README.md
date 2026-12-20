@@ -116,7 +116,7 @@ Static methods:
 
 - `intl-phone.js` – the plugin. It sets the global `IntlPhone`, and also works with `require`.
 - `intl-phone.css` – the styles.
-- `flags.svg` – all 248 flags in one SVG file, 1.6 MB (about 500 KB gzipped). Each flag has a named view such as `#us`.
+- `flags.svg` – all 248 flags in one SVG file, 1.6 MB (about 500 KB gzipped). The flags sit in one row, each 20 by 15 px, with the same 4:3 shape. Each flag has a named view such as `#us`.
 - `index.html` – a demo page. It uses `flags.svg`.
 
 ## Credits
